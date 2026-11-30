@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oz Lolly Shop</title>
+  <meta name="description" content="Discover your next favourite sweet from Lolly Shop">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav aria-label="Main navigation"><div class="nav-wrapper navbar-size">
+    <a href="/" class="brand-logo">Oz lolly shop</a>
+    <ul class="right"><li><a href="#card-section">Shop</a></li></ul>
+  </div></nav>
+  <main class="main-body">
+    <div class="container">
+      <div class="row hero">
+        <div class="col s12 m7">
+          <p class="eyebrow">YOUR LITTLE AUSTRALIAN LOLLY SHOP</p>
+          <h1>A little bag of Aussie favourites.</h1>
+          <p class="flow-text">From jelly beans to strawberries and cream, discover lolly-shop classics to fill your pick-and-mix bag. Find a favourite to share with your mates.</p>
+          <button class="waves-effect waves-light btn modal-trigger" data-target="modal1" type="button"><i class="material-icons left" aria-hidden="true">favorite_border</i>Add a lolly</button>
+        </div>
+        <div class="col s12 m5 center-align"><img class="materialboxed materialboxed-image" src="images/lolly-jar.jpeg" alt="A jar filled with colourful lollies"></div>
+      </div>
+      <h2>Meet the sweet collection</h2>
+      <p>Open a card to discover each treat. This is a demonstration catalogue, not an online checkout.</p>
+      <p id="load-status" role="status">Loading lollies…</p>
+      <button type="button" class="btn-flat" id="retry-button" hidden>Retry loading</button>
+      <div class="row" id="card-section"></div>
+    </div>
+    <div id="modal1" class="modal" role="dialog" aria-modal="true" aria-labelledby="add-lolly-title">
+      <div class="modal-content">
+        <h2 id="add-lolly-title">Add to the lolly collection</h2>
+        <p>Save a lolly to the catalogue. It will still be here when you come back.</p>
+        <form id="lolly-form">
+          <div class="input-field"><input id="lolly-name" type="text" minlength="2" maxlength="60" required><label for="lolly-name">Lolly name</label></div>
+          <div class="input-field"><input id="flavour" type="text" maxlength="80" required><label for="flavour">Flavour</label></div>
+          <div class="row">
+            <div class="input-field col s6"><input id="price" type="number" min="0.01" max="1000" step="0.01" required><label for="price">Price (AUD)</label></div>
+            <div class="input-field col s6"><input id="bag-weight" type="number" min="1" max="10000" step="1" required><label for="bag-weight">Bag weight (g)</label></div>
+          </div>
+          <div><label class="photo-label" for="lolly-image">Lolly photo</label><select id="lolly-image" class="browser-default" required aria-label="Lolly photo"><option value="" disabled selected>Choose a photo</option><option value="images/jelly-beans.jpg">Jelly beans</option><option value="images/strawberries-and-cream.jpg">Strawberries and cream</option><option value="images/snakes.jpg">Jelly snakes</option><option value="images/red-frogs.jpg">Red frogs</option></select></div>
+          <div class="input-field"><textarea id="description" class="materialize-textarea" maxlength="500" required></textarea><label for="description">Description</label></div>
+          <button id="save-lolly" class="btn waves-effect waves-light" type="submit">Save lolly</button>
+        </form>
+        <p id="save-result" role="status" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer"><button class="modal-close btn-flat" type="button">Close</button></div>
+    </div>
+  </main>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="js/scripts.js"></script>
+</body>
+</html>

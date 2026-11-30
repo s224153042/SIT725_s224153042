@@ -1,0 +1,33 @@
+{
+  "name": "oz-lolly-shop",
+  "version": "1.0.0",
+  "description": "SIT725 Task 4.2P lolly catalogue with Express, Materialize and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ChoudharyNavit22/sit725-2021-t2-prac4.git"
+  },
+  "keywords": [
+    "Nodejs",
+    "Express",
+    "Materialize",
+    "HTML",
+    "JS",
+    "CSS"
+  ],
+  "author": "Navit Choudhary",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ChoudharyNavit22/sit725-2021-t2-prac4/issues"
+  },
+  "homepage": "https://github.com/ChoudharyNavit22/sit725-2021-t2-prac4#readme",
+  "dependencies": {
+    "dotenv": "^10.0.0",
+    "express": "^4.17.1",
+    "mongoose": "^8.0.0"
+  }
+}
