@@ -1,39 +1,21 @@
 # Books Catalogue
 
-SIT725 Task 5.1P. A read-only catalogue using Express and vanilla HTML, CSS and JavaScript. The five books are the exact data supplied in the task sheet.
+SIT725 Task 5.1P, based on the Week 5 MVC practical. The page shows the titles and authors of the five books provided in the task.
 
-## Run
+## Run the app
 
-From the `5.1P` folder:
+From the `5.1P` folder, run:
 
 ```bash
 npm install
 npm start
 ```
 
-Open http://localhost:3000. If another project is using that port, stop it first or run `PORT=3005 npm start`.
+Open http://localhost:3000.
 
-## Structure
+## How it works
 
-- `server.js` serves the public folder and mounts the book routes.
-- `routes/books.routes.js` maps GET requests to controller functions.
-- `controllers/index.js` exports the books controller, following the practical's folder import pattern.
-- `controllers/books.controller.js` calls the service and sends the HTTP response.
-- `services/books.service.js` stores the books array and retrieves books.
-- `public/index.html` fetches `/api/books` on load and displays each title and author.
+The page requests the books from the Express server. Routes pass the request to the controller, which gets the data from the service. The books are stored in an array in `services/books.service.js`.
 
-The service holds the in-memory data for this task. No MongoDB connection or separate database model is needed.
-
-## API
-
-- `GET /api/books` returns all five books.
-- `GET /api/books/b1` returns The Three-Body Problem. IDs run from b1 to b5.
-- An unknown ID returns HTTP 404 with `Book not found`.
-
-The catalogue is read-only; there are no create, edit or delete routes.
-
-## Submission evidence
-
-Capture the running terminal, the book list in the browser, the JSON at `/api/books`, and a single book at `/api/books/b1`. Include the project folder structure to show the MVC layers. Add the GitHub folder link to the submission PDF once pushed.
-
-Based on the supplied SIT725 Week 5 MVC practical. Book data is reproduced from the Task 5.1P instructions.
+- `/api/books` shows all five books.
+- `/api/books/b1` shows one book. You can change `b1` to `b2`, `b3`, `b4` or `b5`.
