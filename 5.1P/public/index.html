@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books Catalogue</title>
+  <style>
+    body {
+      max-width: 700px;
+      margin: 32px auto;
+      padding: 0 20px;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    ul {
+      padding-left: 24px;
+    }
+
+    li {
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Books Catalogue</h1>
+    <p id="status" role="status">Loading books…</p>
+    <ul id="books" aria-label="Books"></ul>
+  </main>
+  <script>
+    const list = document.getElementById('books');
+    const status = document.getElementById('status');
+
+    function render(books) {
+      list.replaceChildren();
+      if (books.length === 0) {
+        status.textContent = 'No books available.';
+        return;
+      }
+      for (const book of books) {
+        const item = document.createElement('li');
+        item.textContent = `${book.title} — ${book.author}`;
+        list.appendChild(item);
+      }
+      status.textContent = `${books.length} books in the collection`;
+    }
+
+    async function loadBooks() {
+      try {
+        const response = await fetch('/api/books');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const body = await response.json();
+        render(body.data);
+      } catch (error) {
+        console.error('Error fetching books:', error);
+        status.textContent = 'Unable to load books. Please refresh to try again.';
+      }
+    }
+
+    loadBooks();
+  </script>
+</body>
+</html>
